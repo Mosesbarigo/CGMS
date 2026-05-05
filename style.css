@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grievance Management System</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+  form {
+    max-width: 900px;
+    margin: auto;
+  }
+  h2 {
+    text-align: center;
+  }
+  .form-group {
+    margin-bottom: 15px;
+  }
+  label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  input[type="text"], input[type="date"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+  input[readonly] {
+    background-color: #f0f0f0;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<h2>Grievance Management System</h2>
+<form id="grievanceForm">
+  <!-- Date -->
+  <div class="form-group">
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date" required>
+  </div>
+  <!-- Week (auto-populated) -->
+  <div class="form-group">
+    <label for="week">Week</label>
+    <input type="text" id="week" name="week" readonly>
+  </div>
+  <!-- Month (auto-populated) -->
+  <div class="form-group">
+    <label for="month">Month</label>
+    <input type="text" id="month" name="month" readonly>
+  </div>
+  <!-- ItemID (auto-generated) -->
+  <div class="form-group">
+    <label for="itemId">ItemID</label>
+    <input type="text" id="itemId" name="itemId" readonly>
+  </div>
+  <!-- Grievance Category -->
+  <div class="form-group">
+    <label for="category">Grievance Category</label>
+    <input type="text" id="category" name="category" required>
+  </div>
+  <!-- Agenda -->
+  <div class="form-group">
+    <label for="agenda">Agenda</label>
+    <select id="agenda" name="agenda" required>
+      <option value="">Select Agenda</option>
+      <option value="Complaint">Complaint</option>
+      <option value="Suggestion">Suggestion</option>
+      <option value="Inquiry">Inquiry</option>
+      <!-- Add more options as needed -->
+    </select>
+  </div>
+  <!-- Brief Description -->
+  <div class="form-group">
+    <label for="description">Brief Description</label>
+    <textarea id="description" name="description" rows="4" required></textarea>
+  </div>
+  <!-- Assigned Officer -->
+  <div class="form-group">
+    <label for="assignedOfficer">Assigned Officer</label>
+    <select id="assignedOfficer" name="assignedOfficer" required>
+      <option value="">Select Officer</option>
+      <option value="Officer A">Officer A</option>
+      <option value="Officer B">Officer B</option>
+      <option value="Officer C">Officer C</option>
+      <!-- Add more officers as needed -->
+    </select>
+  </div>
+  <!-- Grievance Assessment -->
+  <div class="form-group">
+    <label for="assessment">Grievance Assessment</label>
+    <select id="assessment" name="assessment" required>
+      <option value="">Select Assessment</option>
+      <option value="Low">Low</option>
+      <option value="Medium">Medium</option>
+      <option value="High">High</option>
+    </select>
+  </div>
+  <!-- Potential Consequence -->
+  <div class="form-group">
+    <label for="consequence">Potential Consequence</label>
+    <select id="consequence" name="consequence" required>
+      <option value="">Select Consequence</option>
+      <option value="Minor">Minor</option>
+      <option value="Major">Major</option>
+      <option value="Critical">Critical</option>
+    </select>
+  </div>
+  <!-- Cost -->
+  <div class="form-group">
+    <label for="cost">Cost</label>
+    <input type="number" id="cost" name="cost" step="0.01" min="0" required>
+  </div>
+  <!-- Risk Assessment -->
+  <div class="form-group">
+    <label for="riskAssessment">Risk Assessment</label>
+    <select id="riskAssessment" name="riskAssessment" required>
+      <option value="">Select Risk</option>
+      <option value="Low">Low</option>
+      <option value="Moderate">Moderate</option>
+      <option value="High">High</option>
+    </select>
+  </div>
+  <!-- Priority Level -->
+  <div class="form-group">
+    <label for="priority">Priority Level</label>
+    <select id="priority" name="priority" required>
+      <option value="">Select Priority</option>
+      <option value="Low">Low</option>
+      <option value="Normal">Normal</option>
+      <option value="High">High</option>
+    </select>
+  </div>
+  <!-- Outcome -->
+  <div class="form-group">
+    <label for="outcome">Outcome</label>
+    <textarea id="outcome" name="outcome" rows="3"></textarea>
+  </div>
+  <!-- Feedback from responsible party -->
+  <div class="form-group">
+    <label for="feedback">Feedback from responsible party</label>
+    <textarea id="feedback" name="feedback" rows="3"></textarea>
+  </div>
+  <!-- Follow up date -->
+  <div class="form-group">
+    <label for="followUpDate">Follow up date</label>
+    <input type="date" id="followUpDate" name="followUpDate">
+  </div>
+  <!-- Status -->
+  <div class="form-group">
+    <label for="status">Status</label>
+    <select id="status" name="status" required>
+      <option value="">Select Status</option>
+      <option value="Open">Open</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Closed">Closed</option>
+    </select>
+  </div>
+  <!-- Expected Resolution days -->
+  <div class="form-group">
+    <label for="resolutionDays">Expected Resolution days</label>
+    <input type="number" id="resolutionDays" name="resolutionDays" min="1">
+  </div>
+  <!-- Days overdue -->
+  <div class="form-group">
+    <label for="overdueDays">Days overdue</label>
+    <input type="number" id="overdueDays" name="overdueDays" readonly>
+  </div>
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  // Function to generate week number from date
+  function getWeekNumber(d) {
+    d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
+    return weekNo;
+  }
+
+  // Populate Week and Month based on Date
+  document.getElementById('date').addEventListener('change', function() {
+    const selectedDate = new Date(this.value);
+    if (!isNaN(selectedDate)) {
+      const weekNumber = getWeekNumber(selectedDate);
+      document.getElementById('week').value = 'Week ' + weekNumber;
+      const options = { month: 'long' };
+      document.getElementById('month').value = selectedDate.toLocaleString('default', options);
+    } else {
+      document.getElementById('week').value = '';
+      document.getElementById('month').value = '';
+    }
+  });
+
+  // Generate ItemID (simple auto-increment or random)
+  function generateItemID() {
+    const timestamp = Date.now();
+    return 'ITEM' + timestamp;
+  }
+
+  // Set ItemID on page load
+  document.getElementById('itemId').value = generateItemID();
+
+  // Calculate Days overdue based on Follow up date and current date
+  document.getElementById('followUpDate').addEventListener('change', function() {
+    const followUp = new Date(this.value);
+    const today = new Date();
+    if (!isNaN(followUp)) {
+      const diffTime = today - followUp;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      document.getElementById('overdueDays').value = diffDays > 0 ? diffDays : 0;
+    } else {
+      document.getElementById('overdueDays').value = '';
+    }
+  });
+
+  // Optional: handle form submission
+  document.getElementById('grievanceForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Grievance submitted successfully!');
+    // Here you can add code to send data to server or process further
+  });
+</script>
+
+</body>
+</html>
